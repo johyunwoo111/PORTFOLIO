@@ -17,25 +17,19 @@ document.querySelectorAll(".visual-link").forEach(function (link) {
     const dialog = document.querySelector(".shorts-modal");
     const player = dialog.querySelector(".shorts-player");
     const title = dialog.querySelector("h2");
-    const notice = dialog.querySelector(".shorts-play-notice");
+    const youtubeLink = dialog.querySelector(".shorts-youtube-link");
     const closeButton = dialog.querySelector(".shorts-close");
-    let generation = 0;
 
     document.querySelectorAll(".short-open").forEach(function (button) {
-        button.addEventListener("click", async function () {
-            const current = ++generation;
+        button.addEventListener("click", function () {
+            const videoId = button.dataset.youtube;
+            if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
+
             title.textContent = button.dataset.title;
-            notice.textContent = "";
-            player.src = button.dataset.video;
-            player.poster = button.querySelector("img").src;
+            player.title = button.dataset.title + " YouTube 쇼츠";
+            youtubeLink.href = "https://www.youtube.com/shorts/" + videoId;
+            player.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&playsinline=1&rel=0";
             dialog.showModal();
-            try {
-                await player.play();
-            } catch {
-                if (dialog.open && current === generation) {
-                    notice.textContent = "재생 버튼을 눌러 영상을 시작해주세요.";
-                }
-            }
         });
     });
 
@@ -57,19 +51,10 @@ document.querySelectorAll(".visual-link").forEach(function (link) {
     });
 
     dialog.addEventListener("close", function () {
-        generation++;
-        player.pause();
         player.removeAttribute("src");
-        player.load();
-        notice.textContent = "";
-    });
-
-    player.addEventListener("error", function () {
-        if (dialog.open)
-            notice.textContent = "영상을 불러오지 못했습니다. 파일 경로를 확인해주세요.";
     });
 
     document.addEventListener("visibilitychange", function () {
-        if (document.hidden) player.pause();
+        if (document.hidden && dialog.open) dialog.close();
     });
 })();
