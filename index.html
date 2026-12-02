@@ -442,7 +442,7 @@
             <p class="media-intro">쇼츠</p>
             <div class="shorts-grid">
                 <article class="short-item">
-                    <button class="short-open" type="button" data-video="images/Donggeuli.mp4" data-title="Donggeuli"
+                    <button class="short-open" type="button" data-youtube="PCoPZwi7uv4" data-title="Donggeuli"
                         aria-label="Donggeuli 영상 팝업 재생">
                         <span class="short-thumbnail">
                             <img src="images/short-donggeuli.jpg" alt="Donggeuli 영상 썸네일" loading="lazy" width="450"
@@ -453,7 +453,7 @@
                     </button>
                 </article>
                 <article class="short-item">
-                    <button class="short-open" type="button" data-video="images/Donggeuli2.mp4"
+                    <button class="short-open" type="button" data-youtube="KwI3uoW2VMw"
                         data-title="Donggeuli 02" aria-label="Donggeuli 02 영상 팝업 재생">
                         <span class="short-thumbnail">
                             <img src="images/short-donggeuli2.jpg" alt="Donggeuli 02 영상 썸네일" loading="lazy" width="450"
@@ -464,7 +464,7 @@
                     </button>
                 </article>
                 <article class="short-item">
-                    <button class="short-open" type="button" data-video="images/ISEGYE IDOL.mp4"
+                    <button class="short-open" type="button" data-youtube="OLKN3-qZYto"
                         data-title="ISEGYE IDOL" aria-label="ISEGYE IDOL 영상 팝업 재생">
                         <span class="short-thumbnail">
                             <img src="images/short-isegye.jpg" alt="ISEGYE IDOL 영상 썸네일" loading="lazy" width="450"
@@ -475,7 +475,7 @@
                     </button>
                 </article>
                 <article class="short-item">
-                    <button class="short-open" type="button" data-video="images/JINGBURGER.mp4" data-title="JINGBURGER"
+                    <button class="short-open" type="button" data-youtube="Fb_5WhkCZKM" data-title="JINGBURGER"
                         aria-label="JINGBURGER 영상 팝업 재생">
                         <span class="short-thumbnail">
                             <img src="images/short-jingburger-updated.jpg" alt="JINGBURGER 영상 썸네일" loading="lazy"
@@ -496,8 +496,12 @@
                 닫기
             </button>
         </div>
-        <video class="shorts-player" controls playsinline preload="none"></video>
-        <p class="shorts-play-notice" role="status"></p>
+        <iframe class="shorts-player" title="YouTube 쇼츠 영상"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="shorts-play-notice">
+            <a class="shorts-youtube-link" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a>
+        </p>
     </dialog>
     <button class="skip" type="button">건너뛰기</button>
 
