@@ -1761,6 +1761,7 @@ body.main-ready .page-dots {
 }
 
 .shorts-player {
+    border: 0;
     display: block;
     width: 100%;
     height: min(72svh, 720px);
@@ -1849,4 +1850,9 @@ body.main-ready .page-dots {
         flex: none;
         padding-block: 20px;
     }
+}
+.shorts-youtube-link {
+    color: #faf56c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
