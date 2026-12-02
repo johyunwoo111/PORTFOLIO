@@ -12,6 +12,47 @@
         watchdog,
         version = 0;
 
+    /* Skill meters */
+    const skillMeters = Array.from(about.querySelectorAll(".skill-list meter"), function (meter) {
+        return { element: meter, target: meter.value };
+    });
+    let skillFrame = null;
+
+    function resetSkills() {
+        cancelAnimationFrame(skillFrame);
+        skillFrame = null;
+        skillMeters.forEach(function (skill) {
+            skill.element.value = reduce.matches ? skill.target : 0;
+        });
+    }
+
+    function fillSkills() {
+        resetSkills();
+        if (reduce.matches) return;
+        const start = performance.now();
+        const duration = 1300;
+        const stagger = 90;
+
+        function tick(now) {
+            let complete = true;
+            skillMeters.forEach(function (skill, index) {
+                const progress = Math.min(1, Math.max(0, (now - start - index * stagger) / duration));
+                const ease = 1 - Math.pow(1 - progress, 3);
+                skill.element.value = skill.target * ease;
+                if (progress < 1) complete = false;
+            });
+            skillFrame = complete ? null : requestAnimationFrame(tick);
+        }
+
+        skillFrame = requestAnimationFrame(tick);
+    }
+
+    resetSkills();
+    reduce.addEventListener("change", function () {
+        if (activeAbout) fillSkills();
+        else resetSkills();
+    });
+
     /* Hair animation */
     function stop() {
         version++;
@@ -112,11 +153,13 @@
             page.inert = i !== current;
             page.classList.toggle("content-arrived", i === current);
         });
+        if (current === 1 && !activeAbout) fillSkills();
         activate(current);
     }
 
     function moveTo(index) {
         if (!enabled || moving || index < 0 || index >= pages.length || index === current) return;
+        resetSkills();
         moving = true;
         lastMove = performance.now();
         pages.forEach((page) => page.classList.remove("content-arrived"));
