@@ -1,0 +1,107 @@
+@charset "utf-8";
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+div img {
+  margin: 0 auto;
+  display: block;
+  width: 100%;
+}
+
+.fixed {
+  position: fixed;
+  right: 100px;
+  bottom: 100px;
+}
+
+.fixed:hover {
+  opacity: 0.8;
+}
+
+.fixed2 {
+  position: fixed;
+  right: 100px;
+  bottom: 40px;
+}
+
+.fixed2:hover {
+  opacity: 0.8;
+}
+/* Brand guide */
+html {
+    scroll-behavior: smooth;
+}
+
+.guide-page {
+    background: #302524;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+.guide-pages {
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.guide-pages img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.guide-controls {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guide-controls a,
+.guide-controls button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #fff5;
+    border-radius: 24px;
+    background: #302524e6;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.guide-controls a:hover,
+.guide-controls a:focus-visible,
+.guide-controls button:hover,
+.guide-controls button:focus-visible {
+    background: #faf56c;
+    color: #211c1b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+.guide-controls svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.guide-controls button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
