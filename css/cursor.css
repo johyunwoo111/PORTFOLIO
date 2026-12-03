@@ -1,0 +1,28 @@
+@media (hover: hover) and (pointer: fine) {
+    .portfolio-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 2147483647;
+        width: 32px;
+        height: 32px;
+        background: url("../images/MOUSE CURSOR.png") -23px -9px / 78px 52px no-repeat;
+        pointer-events: none;
+        visibility: hidden;
+        transform-origin: 2px 1px;
+    }
+
+    .portfolio-cursor.is-visible {
+        visibility: visible;
+    }
+
+    .portfolio-cursor.is-clickable {
+        filter: drop-shadow(0 0 1px #faf56c);
+    }
+
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none !important;
+    }
+}
+
