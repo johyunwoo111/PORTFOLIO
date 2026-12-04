@@ -1856,3 +1856,100 @@ body.main-ready .page-dots {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* Visual advertisements */
+.visual-page .visual-grid {
+    grid-template-columns: repeat(4, minmax(0, 330px));
+    gap: clamp(20px, 2.5vw, 40px);
+    align-items: start;
+}
+
+.visual-work {
+    min-width: 0;
+}
+
+.visual-video-toggle {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.visual-name {
+    display: block;
+    padding-top: 18px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.visual-video {
+    background: #201b1a;
+}
+
+@media (max-width: 1200px) {
+    .visual-page .visual-grid {
+        grid-template-columns: repeat(2, minmax(0, 330px));
+    }
+}
+
+@media (max-width: 650px) {
+    .visual-page .visual-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Aligned visual works */
+.visual-page .visual-grid {
+    justify-content: center;
+}
+
+.visual-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(280px, 52svh, 500px);
+}
+
+.visual-media .visual-cover {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.visual-link h3,
+.visual-name {
+    margin: 0;
+    padding-top: 18px;
+    line-height: 1.5;
+}
+
+.advertisement-modal {
+    position: fixed;
+    inset: 0;
+    width: min(1000px, calc(100vw - 32px));
+    max-height: 94svh;
+    margin: auto;
+    padding: 16px;
+    border: 1px solid #77635c;
+    border-radius: 16px;
+    background: #201b1a;
+    color: #fff;
+    overflow: auto;
+}
+
+.advertisement-modal::backdrop {
+    background: #000c;
+}
+
+.advertisement-modal > img {
+    display: block;
+    width: 100%;
+    max-height: 78svh;
+    object-fit: contain;
+}
