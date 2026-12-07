@@ -24,6 +24,41 @@ let phase = "loading",
     startupWatchdog,
     playWatchdog;
 let morphAnimation;
+const openingCurtain = $(".opening-curtain");
+const openingVideo = openingCurtain.querySelector("video");
+let curtainWatchdog;
+
+function clearOpeningCurtain() {
+    clearTimeout(curtainWatchdog);
+    openingVideo.pause();
+    openingCurtain.hidden = true;
+}
+
+function startEntrance() {
+    if (phase !== "curtain") return;
+    clearOpeningCurtain();
+    phase = "loading";
+    start();
+}
+
+async function startOpeningCurtain() {
+    if (phase !== "loading") return;
+    if (motion.matches) {
+        finish();
+        return;
+    }
+    phase = "curtain";
+    curtainWatchdog = setTimeout(startEntrance, 6500);
+    try {
+        await openingVideo.play();
+        if (phase !== "curtain") openingVideo.pause();
+    } catch {
+        startEntrance();
+    }
+}
+
+openingVideo.addEventListener("ended", startEntrance);
+openingVideo.addEventListener("error", startEntrance);
 
 /* Timeline */
 function later(fn, ms) {
@@ -94,6 +129,7 @@ function enterMain() {
 
 function finish() {
     phase = "finishing";
+    clearOpeningCurtain();
     clearTimeline();
     clearTimeout(startupWatchdog);
     clearTimeout(playWatchdog);
@@ -242,7 +278,7 @@ startupWatchdog = setTimeout(() => {
 portrait
     .decode()
     .catch(() => { })
-    .then(start);
+    .then(startOpeningCurtain);
 
 document.addEventListener("portfolio-page-change", (event) => {
     clearTimeout(winkTimer);
@@ -251,3 +287,4 @@ document.addEventListener("portfolio-page-change", (event) => {
     frame.classList.remove("winking");
     if (event.detail.page === "HOME") scheduleWink(2000);
 });
+

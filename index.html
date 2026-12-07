@@ -18,6 +18,9 @@
 </head>
 
 <body>
+    <div class="opening-curtain" aria-hidden="true">
+        <video src="images/CURTAIN.mp4" muted playsinline preload="auto"></video>
+    </div>
     <div class="intro-overlay" aria-label="캐릭터 무대인사">
         <div class="intro-film">
             <video class="stage-video" src="images/STAGE GREETING2.mp4" muted playsinline preload="auto"
@@ -437,7 +440,11 @@
         <section class="visual-page media-page" id="visual-content" aria-labelledby="visual-title" hidden>
             <h2 id="visual-title">Visual Content</h2>
             <p class="media-intro">Card News · 카카오 비즈니스 · 광고</p>
-            <div class="visual-grid">
+            <div class="project-controls visual-controls" aria-label="시각 콘텐츠 이동">
+                <button class="project-prev" type="button" aria-label="이전 작업물">&lt;</button>
+                <button class="project-next" type="button" aria-label="다음 작업물">&gt;</button>
+            </div>
+            <div class="visual-grid project-track" aria-label="시각 콘텐츠 작업물">
                 <article class="visual-work">
                     <a class="visual-link"
                         href="https://www.figma.com/proto/SjXtrlofNn8Go9384zBHVI/%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4-%EB%B0%B0%EB%84%88?node-id=40000033-635&viewport=-332%2C-896%2C0.16&t=duVzuGVa5o9gRLbQ-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=40000033%3A635&page-id=0%3A1"
@@ -553,6 +560,7 @@
 
     <noscript>
         <style>
+            .opening-curtain,
             .intro-overlay {
                 display: none !important;
             }
@@ -585,3 +593,5 @@
 </body>
 
 </html>
+
+

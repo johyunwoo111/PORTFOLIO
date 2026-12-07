@@ -1953,3 +1953,216 @@ body.main-ready .page-dots {
     max-height: 78svh;
     object-fit: contain;
 }
+
+/* Visual carousel */
+.visual-controls {
+    align-self: flex-end;
+    flex-shrink: 0;
+    margin: 0 0 12px;
+}
+
+.visual-page .visual-grid {
+    --visual-height: clamp(220px, 48svh, 480px);
+    display: flex;
+    flex: 0 0 auto;
+    gap: clamp(24px, 3vw, 48px);
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-block: auto;
+    padding: 12px 0 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+    touch-action: pan-x pan-y;
+    user-select: none;
+}
+
+.visual-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.visual-grid .visual-work {
+    flex: 0 0 auto;
+    width: max-content;
+}
+
+.visual-grid .visual-media {
+    width: auto;
+    height: var(--visual-height);
+}
+
+.visual-grid .visual-cover {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.visual-grid .visual-video {
+    width: calc(var(--visual-height) * 16 / 9);
+}
+
+.visual-grid .visual-video-toggle {
+    width: auto;
+}
+
+.visual-grid.dragging {
+    cursor: grabbing;
+}
+
+/* Exhibition stage floor */
+.stage > :is(.brand-page, .media-page) {
+    --floor-height: clamp(65px, 10svh, 115px);
+    --floor-edge: 28px;
+    isolation: isolate;
+    background-image:
+        radial-gradient(ellipse at 50% 90%, #b58a5930 0, transparent 55%),
+        linear-gradient(180deg, #302524 65%, #211918 100%);
+}
+
+:is(.brand-page, .media-page) > h2,
+:is(.brand-page, .media-page) > .brand-heading,
+:is(.brand-page, .media-page) > .project-track,
+.media-page > .media-intro,
+.media-page > .visual-controls,
+.media-page > .shorts-grid,
+.media-page > .visual-link-notice {
+    position: relative;
+    z-index: 2;
+}
+
+:is(.brand-page, .media-page)::before,
+:is(.brand-page, .media-page)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+:is(.brand-page, .media-page)::before {
+    z-index: 1;
+    bottom: var(--floor-edge);
+    height: var(--floor-height);
+    border-top: 1px solid #21150e;
+    border-radius: 0;
+    background:
+        linear-gradient(180deg, #160e0ab0 0%, #20130c55 18%, transparent 65%, #160e0a33 100%),
+        radial-gradient(ellipse at 50% 80%, #ddac6b20, transparent 75%),
+        repeating-conic-gradient(from -36deg at 50% -180%, transparent 0deg 12deg, #21150d50 12deg 12.12deg, transparent 12.12deg 24deg),
+        linear-gradient(180deg, transparent 0 29%, #24170f45 29% 30%, transparent 30% 65%, #24170f40 65% 66%, transparent 66%),
+        repeating-linear-gradient(1deg, transparent 0 8px, #d5aa7608 8px 9px, transparent 9px 19px),
+        linear-gradient(100deg, #59412e, #715237 40%, #684a32 70%, #503a2b);
+    box-shadow:
+        inset 0 8px 14px #120c0955,
+        inset 0 -3px 5px #261b1855,
+        0 1px 0 #c8a06d30;
+}
+
+:is(.brand-page, .media-page)::after {
+    z-index: 0;
+    bottom: 0;
+    height: var(--floor-edge);
+    border-radius: 0;
+    background: linear-gradient(180deg, #8d6846 0, #68462f 2px, #35231a 5px, #1b1310 100%);
+    box-shadow: 0 20px 30px #0007, 0 42px 45px #0005;
+}
+
+@media (max-width: 800px) {
+    .stage > :is(.brand-page, .media-page) {
+        --floor-height: 65px;
+        --floor-edge: 20px;
+    }
+}
+
+.stage-floor-shadows {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--floor-edge) + var(--floor-height) * 0.12);
+    z-index: 1;
+    width: 100%;
+    height: calc(var(--floor-height) * 0.8);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stage-floor-shadow {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #10090695 0, #10090655 30%, #10090620 52%, transparent 72%);
+    opacity: 0.32;
+    filter: blur(5px);
+    transform: translateX(-50%);
+    transition: opacity 0.35s ease;
+}
+
+.stage-floor-shadow.is-active {
+    opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage-floor-shadow {
+        transition: none;
+    }
+}
+
+
+/* Stage entrance video */
+.stage-curtain-video {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    overflow: hidden;
+    pointer-events: none;
+    background: #000;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.stage-curtain-video.is-ending {
+    opacity: 0;
+}
+
+.stage-curtain-video video {
+    display: block;
+    width: 100%;
+    height: 107%;
+    object-fit: fill;
+    transform: translateY(-6.55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage-curtain-video {
+        display: none;
+    }
+}
+
+
+/* Opening curtain */
+.opening-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    overflow: hidden;
+    background: #000;
+    pointer-events: none;
+}
+
+.opening-curtain[hidden] {
+    display: none;
+}
+
+.opening-curtain video {
+    display: block;
+    width: 100%;
+    height: 107%;
+    object-fit: fill;
+    transform: translateY(-6.55%);
+}

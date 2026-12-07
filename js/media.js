@@ -76,7 +76,7 @@ document.querySelectorAll("a.visual-link").forEach(function (link) {
     }
 
     async function play() {
-        if (button.closest("[inert]") || document.hidden) return;
+        if (button.closest("[inert]") || button.closest(".dragging") || document.hidden) return;
         playing = true;
         const current = ++version;
 
@@ -133,3 +133,4 @@ document.querySelectorAll("a.visual-link").forEach(function (link) {
         if (!entries[0].isIntersecting) stop();
     }).observe(button);
 })();
+
