@@ -2214,3 +2214,29 @@ body.main-ready .page-dots {
         margin-top: 20px;
     }
 }
+
+/* Section characters */
+.stage > :is(.brand-page, .media-page) > .section-character {
+    position: absolute;
+    top: auto;
+    bottom: calc(var(--floor-edge) + var(--floor-height) * 0.18);
+    right: clamp(20px, 3vw, 48px);
+    z-index: 3;
+    display: block;
+    width: auto;
+    height: clamp(100px, 18svh, 180px);
+    max-width: 14%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 800px) {
+    .stage > :is(.brand-page, .media-page) > .section-character {
+        right: 16px;
+        height: 82px;
+        max-width: 18%;
+    }
+}
