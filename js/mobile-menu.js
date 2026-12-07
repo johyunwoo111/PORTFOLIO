@@ -38,7 +38,7 @@
             setOpen(false, true);
         }
         if (event.key === "Tab") {
-            const controls = [toggle, ...sidebar.querySelectorAll(".nav-item")];
+            const controls = [toggle, ...sidebar.querySelectorAll(".nav-item, .sidebar-social a")];
             const index = controls.indexOf(document.activeElement);
             const next = (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
             event.preventDefault();
@@ -62,3 +62,11 @@
     else observer.observe(body, { attributes: true, attributeFilter: ["class"] });
     setOpen(false);
 })();
+
+/* Social links */
+document.querySelectorAll(".sidebar-social a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        const address = link.getAttribute("href").trim();
+        if (!address || address === "#") event.preventDefault();
+    });
+});

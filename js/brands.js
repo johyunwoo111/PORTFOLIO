@@ -354,13 +354,13 @@ document.querySelectorAll(".brand-page, .media-page").forEach(function (section)
     schedule();
 });
 
-
 /* Stage entrance video */
 (function () {
     const sections = Array.from(document.querySelectorAll(".brand-page, .media-page"));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const overlay = document.createElement("div");
     const video = document.createElement("video");
+    const visited = new WeakSet();
     let current = null;
     let watchdog;
     let generation = 0;
@@ -388,7 +388,8 @@ document.querySelectorAll(".brand-page, .media-page").forEach(function (section)
         });
         if (section === current) return;
         stop();
-        if (!section || reducedMotion.matches || document.hidden) return;
+        if (!section || visited.has(section) || reducedMotion.matches || document.hidden) return;
+        visited.add(section);
         current = section;
         const request = generation;
         section.appendChild(overlay);
@@ -421,3 +422,4 @@ document.querySelectorAll(".brand-page, .media-page").forEach(function (section)
         observer.observe(section, { attributes: true, attributeFilter: ["class"] });
     });
 })();
+
