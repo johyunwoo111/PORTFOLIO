@@ -356,7 +356,7 @@ document.querySelectorAll(".brand-page, .media-page").forEach(function (section)
 
 /* Stage entrance video */
 (function () {
-    const sections = Array.from(document.querySelectorAll(".brand-page, .media-page"));
+    const sections = Array.from(document.querySelectorAll(".brand-page")).slice(0, 1);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const overlay = document.createElement("div");
     const video = document.createElement("video");
