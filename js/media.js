@@ -113,6 +113,13 @@ document.querySelectorAll("a.visual-link").forEach(function (link) {
         openAdvertisement(this.getAttribute("href"), "정류장 광고", "동고리 정류장 광고");
     });
 
+    document.querySelectorAll(".visual-image-open").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            stop();
+            openAdvertisement(link.getAttribute("href"), link.dataset.title, link.querySelector("img").alt);
+        });
+    });
     adDialog.querySelector(".advertisement-close").addEventListener("click", function () {
         adDialog.close();
     });
