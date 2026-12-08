@@ -566,9 +566,7 @@
     <dialog class="shorts-modal" aria-labelledby="shorts-modal-title">
         <div class="shorts-modal-header">
             <h2 id="shorts-modal-title">쇼츠 영상</h2>
-            <button class="shorts-close" type="button" aria-label="영상 팝업 닫기" autofocus>
-                닫기
-            </button>
+            <button class="shorts-close" type="button" aria-label="영상 팝업 닫기" autofocus><span aria-hidden="true"></span></button>
         </div>
         <iframe class="shorts-player" title="YouTube 쇼츠 영상"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -580,7 +578,7 @@
     <dialog class="advertisement-modal" aria-labelledby="advertisement-title">
         <div class="shorts-modal-header">
             <h2 id="advertisement-title">광고</h2>
-            <button class="advertisement-close shorts-close" type="button" autofocus>닫기</button>
+            <button class="advertisement-close shorts-close" type="button" aria-label="이미지 팝업 닫기" autofocus><span aria-hidden="true"></span></button>
         </div>
         <img src="images/ADVERTISEMENT2.png" alt="동고리 광고 2번" loading="lazy">
     </dialog>

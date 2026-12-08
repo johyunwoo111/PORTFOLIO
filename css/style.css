@@ -1752,12 +1752,37 @@ body.main-ready .page-dots {
 }
 
 .shorts-close {
-    padding: 8px 14px;
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: 0;
-    border-radius: 20px;
-    background: #faf56c;
+    border-radius: 50%;
+    background: #fff;
     color: #201b1a;
-    font-size: 14px;
+}
+
+.shorts-close::before,
+.shorts-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.shorts-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.shorts-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
 .shorts-player {
