@@ -153,16 +153,17 @@
             page.inert = i !== current;
             page.classList.toggle("content-arrived", i === current);
         });
+        if (activeAbout && current !== 1) resetSkills();
         if (current === 1 && !activeAbout) fillSkills();
         activate(current);
     }
 
     function moveTo(index) {
         if (!enabled || moving || index < 0 || index >= pages.length || index === current) return;
-        resetSkills();
         moving = true;
         lastMove = performance.now();
-        pages.forEach((page) => page.classList.remove("content-arrived"));
+        // Start the entrance before the destination scrolls into view.
+        pages[index].classList.add("content-arrived");
         const from = stage.scrollTop;
         current = index;
         const target = pages[index].offsetTop;
